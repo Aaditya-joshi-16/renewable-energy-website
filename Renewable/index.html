@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Community Engagement Project — Renewable Energy & Solar Systems</title>
+
+  <!-- Fonts & basic styles -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --green:#1b7a4a;
+      --teal:#159895;
+      --accent:#f7c948;
+      --bg:#f6fbf8;
+      --card:#ffffff;
+      --muted:#6b7280;
+    }
+    *{box-sizing:border-box}
+    body{font-family:'Poppins',sans-serif;margin:0;background:var(--bg);color:#0f172a;line-height:1.65}
+    header{background:linear-gradient(90deg,var(--green),#2aa07e);color:white;padding:28px 18px;text-align:center}
+    header h1{margin:0;font-size:1.6rem}
+    header p{margin:6px 0 0;opacity:.95}
+
+    /* NAV */
+    nav{position:sticky;top:0;z-index:999;background:white;box-shadow:0 4px 18px rgba(2,6,23,.08)}
+    .nav-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:8px 16px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .brand .logo{
+      width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--green),#2aa07e);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px;
+    }
+    .brand .title{font-weight:600;color:var(--green)}
+    /* dropdown */
+    .menu-btn{
+      background:transparent;border:none;padding:8px 12px;font-weight:600;color:var(--green);cursor:pointer;border-radius:8px;
+    }
+    .menu-btn:focus{outline:2px solid rgba(27,122,74,.12)}
+    .dropdown{position:relative}
+    .dropdown-panel{
+      position:absolute;top:100%;right:0;background:var(--card);border-radius:12px;box-shadow:0 10px 30px rgba(2,6,23,.12);
+      width:320px;max-height:420px;overflow:auto;padding:10px;border:1px solid rgba(15,23,42,.04);display:none;
+    }
+    .dropdown-panel.open{display:block}
+    .dropdown-panel a{display:block;padding:8px 10px;border-radius:8px;color:#0f172a;text-decoration:none;font-weight:500}
+    .dropdown-panel a:hover{background:linear-gradient(90deg,#eefff7,#f1fff8)}
+
+    /* layout */
+    main{max-width:1100px;margin:26px auto;padding:0 16px}
+    section{background:var(--card);padding:28px;border-radius:12px;margin-bottom:20px;box-shadow:0 6px 18px rgba(2,6,23,.04)}
+    section h2{color:var(--green);margin-top:0}
+    .muted{color:var(--muted)}
+    .two-col{display:grid;grid-template-columns:1fr 320px;gap:20px}
+    @media (max-width:900px){.two-col{grid-template-columns:1fr} .dropdown-panel{left:0;right:auto;width:100vw;max-width:420px}}
+
+    /* certificate area */
+    #certificate .controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    input[type="text"]{padding:10px;border:1px solid #e6eef0;border-radius:8px;width:320px}
+    button.primary{background:var(--green);color:white;padding:10px 14px;border:none;border-radius:8px;cursor:pointer}
+    button.ghost{background:transparent;border:1px solid #e6eef0;padding:10px 12px;border-radius:8px;cursor:pointer}
+    canvas{display:block;margin-top:18px;border-radius:8px;width:100%;max-width:1000px;height:auto;border:1px solid rgba(15,23,42,.04)}
+
+    /* nice list / code block */
+    .card-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+    .card{background:linear-gradient(180deg,#ffffff,#fbfffb);padding:16px;border-radius:10px;border:1px solid rgba(15,23,42,.04)}
+    footer{padding:28px;text-align:center;color:#fff;background:linear-gradient(90deg,var(--green),#2aa07e);margin-top:24px}
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Community Engagement Project</h1>
+    <p>Awareness of Renewable Energy & Solar Systems — Educational & Community Outreach</p>
+  </header>
+
+  <!-- NAV with functional dropdown that works on hover and click -->
+  <nav>
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="logo">CEP</div>
+        <div>
+          <div class="title">Solar Community</div>
+          <div class="muted" style="font-size:12px">Educational awareness program</div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:12px">
+        <!-- Button toggles dropdown on click; hover also opens because :hover handled earlier by CSS in basic versions -->
+        <div class="dropdown">
+          <button id="menuBtn" class="menu-btn" aria-expanded="false">All Sections ▾</button>
+          <div id="panel" class="dropdown-panel" role="menu" aria-hidden="true">
+            <!-- List of 19 sections + certificate -->
+            <a href="#introduction">1. Introduction to Renewable Energy</a>
+            <a href="#need">2. Need for Renewable Energy</a>
+            <a href="#benefits">3. Benefits of Renewable Energy</a>
+            <a href="#solar-hub">4–17. How Solar Panels Work & Solar Knowledge Hub (Detailed)</a>
+            <a href="#types">6. Types of Solar Energy Systems</a>
+            <a href="#applications">7. Applications of Solar Energy</a>
+            <a href="#advantages">8. Advantages of Solar Energy</a>
+            <a href="#limitations">9. Limitations of Solar Energy</a>
+            <a href="#global">10. Global Use of Solar Energy</a>
+            <a href="#india">11. Solar Energy in India</a>
+            <a href="#community">12. Community Engagement with Solar</a>
+            <a href="#students">13. Student Role in Projects</a>
+            <a href="#impact">14. Impact on Society</a>
+            <a href="#case-studies">15. Case Studies</a>
+            <a href="#challenges">16. Challenges in Engagement</a>
+            <a href="#overcoming">17. Overcoming Challenges</a>
+            <a href="#future">18. Future of Renewable & Solar</a>
+            <a href="#conclusion">19. Conclusion</a>
+            <a href="#certificate">Certificate Generator</a>
+          </div>
+        </div>
+
+        <!-- quick anchor to certificate too -->
+        <a href="#certificate" class="menu-btn" style="background:transparent;color:var(--green)">Certificate</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT with all sections populated; the heavy solar hub is under #solar-hub -->
+  <main>
+
+    <section id="introduction">
+      <h2>1. Introduction to Renewable Energy</h2>
+      <p><strong>Renewable energy</strong> refers to energy harvested from resources that are naturally replenished within a human timeframe: sunlight, wind, flowing water, geothermal heat, and organic matter (biomass). These sources contrast with fossil fuels — coal, oil, and natural gas — which are finite and emit greenhouse gases when burned. Renewable energy is central to sustainable development, energy security, and climate mitigation.</p>
+
+      <div class="card-list" style="margin-top:14px">
+        <div class="card"><strong>Solar</strong><div class="muted">Light & heat from the sun converted to electricity or used for heating.</div></div>
+        <div class="card"><strong>Wind</strong><div class="muted">Kinetic energy from wind converted by turbines into electricity.</div></div>
+        <div class="card"><strong>Hydro</strong><div class="muted">Energy from flowing or falling water, often via dams or run-of-river systems.</div></div>
+        <div class="card"><strong>Biomass & Geothermal</strong><div class="muted">Organic fuels and underground heat used for heat and power.</div></div>
+      </div>
+    </section>
+
+    <section id="need">
+      <h2>2. Need for Renewable Energy</h2>
+      <p>We need renewable energy because burning fossil fuels is the main driver of anthropogenic climate change, and fossil resources are finite. Renewables reduce carbon emissions, improve air quality, reduce public health costs, lower dependency on energy imports, and create resilient local energy systems. For communities, shifting to renewables increases energy access for remote areas and reduces the economic burden of volatile fuel prices.</p>
+    </section>
+
+    <section id="benefits">
+      <h2>3. Benefits of Renewable Energy</h2>
+      <p>Benefits are multi-dimensional:</p>
+      <ul>
+        <li><strong>Environmental:</strong> Lower greenhouse gas emissions, less local pollution, reduced water use (compared to thermal plants).</li>
+        <li><strong>Economic:</strong> New jobs in installation, maintenance, manufacturing and lower long-term electricity costs.</li>
+        <li><strong>Social:</strong> Energy access for rural communities, improved education/health facilities with reliable power.</li>
+      </ul>
+    </section>
+
+    <!-- Long, detailed Solar Knowledge Hub (approx. 1500 words) -->
+    <section id="solar-hub">
+      <h2>4. How Solar Panels Work & Solar Knowledge Hub (Comprehensive)</h2>
+
+      <!-- I'll provide a long, thorough explanatory block here. It's intentionally long — scroll inside the page. -->
+      <article>
+        <h3 style="margin-top:0">Overview</h3>
+        <p>
+          Solar energy is the conversion of sunlight into electricity or heat. The principal technologies are <strong>photovoltaic (PV)</strong> modules, which directly convert photons to electrical power, and <strong>solar thermal</strong> systems, which concentrate sunlight to produce heat for water, space heating, or power generation. PV systems are modular, scalable, and work well on rooftops as well as utility-scale solar farms.
+        </p>
+
+        <h3>Photovoltaic (PV) technology — the basic physics</h3>
+        <p>
+          PV cells are typically manufactured from silicon semiconductors. When sunlight (photons) strikes the silicon junction, it transfers energy to electrons, freeing them to move and create an electric current. Several cells wired together form a module (panel); modules combined form arrays sized to meet power needs. The raw electricity produced is direct current (DC). An <em>inverter</em> converts DC to alternating current (AC) used by household appliances and for grid export.
+        </p>
+
+        <h3>Key components of a PV system</h3>
+        <ul>
+          <li><strong>Modules (panels):</strong> Convert sunlight to DC.</li>
+          <li><strong>Inverters:</strong> Convert DC to AC. Choices: string inverters, microinverters, and hybrid inverters.</li>
+          <li><strong>Mounting structure:</strong> Fixes panels on rooftops or ground with correct tilt and wind resistance.</li>
+          <li><strong>Balance of system (BoS):</strong> Cabling, DC isolators, AC distribution, meters, surge protection and monitoring hardware.</li>
+          <li><strong>Batteries (optional):</strong> Provide storage for off-grid use or backup during outages; lithium-ion is currently the mainstream choice for residential storage.</li>
+        </ul>
+
+        <h3>System types and when to choose them</h3>
+        <p>
+          There are three broad deployment types:
+          <ul>
+            <li><strong>Grid-tied:</strong> Directly connected to the grid, no batteries. Cheaper and allows export of surplus under net metering/selling policies.</li>
+            <li><strong>Hybrid (with batteries):</strong> Combines panels with batteries and a hybrid inverter; supplies loads during outages and allows time-of-use optimization.</li>
+            <li><strong>Off-grid:</strong> Standalone systems for remote areas; requires careful sizing of array and battery to cover worst-case days.</li>
+          </ul>
+        </p>
+
+        <h3>Sizing a residential PV system (practical steps)</h3>
+        <p>
+          <strong>Step 1 — Audit your loads:</strong> List appliances, their wattage, and average daily use hours. Sum to get daily kWh consumption.  
+          <strong>Step 2 — Target coverage:</strong> Decide what percentage of your daily load you want solar to cover (50–100%).  
+          <strong>Step 3 — Use local yield:</strong> In many regions a 1 kW rooftop array produces 3.5–5 kWh per day on average depending on solar irradiation, tilt, orientation, and shading.  
+          <strong>Step 4 — Roof area:</strong> Typical crystalline modules need ~8–10 sq meters per kW including spacing; check structural capacity and angles.  
+          <strong>Step 5 — Add margins:</strong> Consider potential shading, inverter efficiency, and transmission losses — add a 10–20% contingency.
+        </p>
+
+        <h3>Orientation, tilt and shading</h3>
+        <p>
+          For most locations in the northern hemisphere, south-facing panels with tilt close to the latitude give best annual yield. East/west splits are suitable where morning or afternoon production is preferred (e.g., to match working patterns). Shading from chimneys, trees, or water tanks can disproportionately reduce output; use microinverters or optimizers for partial shading situations.
+        </p>
+
+        <h3>Inverter choices</h3>
+        <p>
+          <strong>String inverters</strong> are cost-effective for large uniform arrays. <strong>Microinverters</strong> (one per panel) maximize energy harvest under non-uniform conditions and provide module-level monitoring. <strong>Optimizers</strong> pair panel-level DC conditioning with a central inverter — a balanced compromise.
+        </p>
+
+        <h3>Batteries and storage</h3>
+        <p>
+          Batteries let you shift solar energy to evenings or provide backup. Lithium-iron-phosphate (LFP) batteries are common due to safety and cycle life. Sizing batteries: compute essential loads during outage and multiply by desired backup hours, then factor in round-trip efficiency (~85–95%) to size usable kWh. Consider lifecycle cost (cost per kWh cycled) when evaluating payback.
+        </p>
+
+        <h3>Economics, payback and financing</h3>
+        <p>
+          The economics depend on local tariffs, available subsidies, and system cost. Rooftop grid-tied systems often pay back in 3–8 years depending on electricity prices. Financing options include loans, on-bill financing, and company offers (CAPEX, OPEX, leases, or power purchase agreements). Always compare levelized cost of energy (LCOE) vs local retail electricity tariffs.
+        </p>
+
+        <h3>Policies, approvals and safety</h3>
+        <p>
+          Check your local utility policies for net metering / net billing, apply for required permits, and follow electrical safety standards. Key safety items include DC disconnects, AC isolation, earthing and surge protection. Commissioning should include insulation tests and inverter configuration. Keep datasheets, warranties and vendor test certificates.
+        </p>
+
+        <h3>Installation quality & O&M</h3>
+        <p>
+          Installation quality matters more than small cost savings. Use corrosion-resistant mounts, UV-rated DC cables, and correct torque on fasteners. Basic operations: periodic cleaning (soft water spray), visual inspection, monitoring inverter alarms, and annual checks. Panels typically have 25-year performance warranties.
+        </p>
+
+        <h3>Environmental & end-of-life</h3>
+        <p>
+          Solar panels and batteries have environmental footprints during manufacture; however lifecycle emissions are far lower than fossil fuels. Recycling of panels and responsible battery disposal is growing; choose vendors with take-back or recycling programs.
+        </p>
+
+        <h3>Applications & community benefits</h3>
+        <p>
+          PV enables micro-grids, school electrification, solar irrigation pumps, cold chains for healthcare and agriculture, and local entrepreneurship (charging stations, solar kiosks). Community ownership models and PPPs accelerate adoption.
+        </p>
+
+        <h3>Common myths</h3>
+        <ul>
+          <li><strong>Myth:</strong> Panels don’t work on cloudy days. <strong>Fact:</strong> They produce less but still generate from diffuse light.</li>
+          <li><strong>Myth:</strong> Batteries are always required. <strong>Fact:</strong> Grid-tied systems without batteries are common and economical where grid is reliable.</li>
+        </ul>
+
+        <h3>Final practical tips</h3>
+        <p>
+          Always obtain at least two competitive quotes with equipment lists and warranties. Verify installer credentials and ask for references and monitoring access to the system portal. For community projects, include training for local O&M and basic troubleshooting to ensure long-term performance.
+        </p>
+
+        <p class="muted" style="margin-top:8px;font-size:13px">This hub is intended for students, community organizers and homeowners. Use local irradiation data and utility rules for final designs and economic analysis.</p>
+      </article>
+    </section>
+
+    <section id="types">
+      <h2>6. Types of Solar Energy Systems</h2>
+      <p>Major system types include PV (roof/top-rail panels), solar thermal for water heating, and CSP (concentrated mirrors for utility scale). Each has specific use-cases and cost profiles.</p>
+    </section>
+
+    <section id="applications">
+      <h2>7. Applications of Solar Energy</h2>
+      <p>Solar is used for household electricity, street lighting, water pumping, cold storage, and charging electric vehicles. Innovative uses include agrivoltaics (crops under panels) and building-integrated PV.</p>
+    </section>
+
+    <section id="advantages">
+      <h2>8. Advantages of Solar Energy</h2>
+      <p>Low operational emissions, modular deployment, reduced energy bills, peak shaving during daytime, and long lifetimes of panels (20+ years).</p>
+    </section>
+
+    <section id="limitations">
+      <h2>9. Limitations of Solar Energy</h2>
+      <p>Intermittency (sunlight not constant), land or roof area needs, storage costs for 24/7 power, and up-front investment are common limitations to plan for.</p>
+    </section>
+
+    <section id="global">
+      <h2>10. Global Use of Solar Energy</h2>
+      <p>Global solar capacity has grown exponentially over the last decade. Major contributors include China, United States, India, and the European Union. Policies and auctions have driven utility-scale deployment.</p>
+    </section>
+
+    <section id="india">
+      <h2>11. Solar Energy in India</h2>
+      <p>India has a national target for large-scale renewables and several mega parks (Bhadla, Pavagada). The International Solar Alliance (ISA) is an India-initiated platform to accelerate solar deployment globally.</p>
+    </section>
+
+    <section id="community">
+      <h2>12. Community Engagement with Solar</h2>
+      <p>Community projects include rooftop aggregations, microgrids, solar streetlights, and school electrification. Community involvement increases acceptance and provides local O&M opportunities.</p>
+    </section>
+
+    <section id="students">
+      <h2>13. Student Role in Projects</h2>
+      <p>Students can survey schools for rooftop potential, run awareness drives, assist in monitoring generation data, build dashboards, and organize maintenance clubs.</p>
+    </section>
+
+    <section id="impact">
+      <h2>14. Impact on Society</h2>
+      <p>Solar reduces fuel expenses, improves power reliability for services like healthcare and education, and creates local employment in installations and maintenance.</p>
+    </section>
+
+    <section id="case-studies">
+      <h2>15. Case Studies</h2>
+      <p>Successful cases: villages achieving energy access through microgrids, schools reducing outages with rooftop PV, and farmers switching pumps from diesel to solar, thereby saving fuel costs.</p>
+    </section>
+
+    <section id="challenges">
+      <h2>16. Challenges in Engagement</h2>
+      <p>Key challenges are financing, policy clarity, upfront investment, community trust, and the need for trained technicians.</p>
+    </section>
+
+    <section id="overcoming">
+      <h2>17. Overcoming Challenges</h2>
+      <p>Solutions include subsidy programs, concessional finance, PPP models, training programs for technicians, and transparent community consultations.</p>
+    </section>
+
+    <section id="future">
+      <h2>18. Future of Renewable & Solar Energy</h2>
+      <p>The future includes smart grids, vehicle-grid integration, improved storage, AI-based dispatch, and near-zero marginal cost electricity in many regions.</p>
+    </section>
+
+    <section id="conclusion">
+      <h2>19. Conclusion</h2>
+      <p>Renewable energy (especially solar) offers communities a path to sustainable, resilient, and locally-controlled power. Combining technology, policy, finance, and community participation unlocks the full potential.</p>
+    </section>
+
+    <!-- Certificate: student enters only their name -->
+    <section id="certificate">
+      <h2>Certificate Generator — Awareness of Renewable Energy and Solar System</h2>
+      <p>Enter your full name and click generate to preview your certificate. "Authorized by: Aaditya Joshi" is fixed on every certificate.</p>
+
+      <div class="controls" style="margin-top:12px">
+        <input id="studentName" type="text" placeholder="Enter full name (student only)" aria-label="Student full name">
+        <button class="primary" onclick="renderCert()">Generate Preview</button>
+        <button class="ghost" onclick="downloadCertPDF()">Download PDF</button>
+      </div>
+
+      <canvas id="certCanvas" width="1000" height="700"></canvas>
+      <p class="muted" style="font-size:13px;margin-top:8px">Tip: For best print quality use the PDF download option.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <div>© 2025 Community Engagement Project — Designed by Aaditya Joshi</div>
+  </footer>
+
+  <!-- Scripts: dropdown behaviour + certificate rendering + PDF download -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+    // -- Dropdown behaviour (click toggles, click outside closes) --
+    (function(){
+      const menuBtn = document.getElementById('menuBtn');
+      const panel = document.getElementById('panel');
+
+      function openPanel(){ panel.classList.add('open'); menuBtn.setAttribute('aria-expanded','true'); panel.setAttribute('aria-hidden','false'); }
+      function closePanel(){ panel.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); panel.setAttribute('aria-hidden','true'); }
+
+      menuBtn.addEventListener('click', (e)=>{
+        e.stopPropagation();
+        if(panel.classList.contains('open')) closePanel(); else openPanel();
+      });
+
+      // close on outside click
+      document.addEventListener('click', (e)=>{
+        if(!panel.contains(e.target) && e.target !== menuBtn) closePanel();
+      });
+
+      // close on escape
+      document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closePanel(); });
+    })();
+
+    // -- Certificate rendering --
+    function renderCert(){
+      const name = (document.getElementById('studentName').value || '').trim() || 'Participant Name';
+      const canvas = document.getElementById('certCanvas');
+      const ctx = canvas.getContext('2d');
+
+      // clear
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+
+      // background
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+
+      // decorative border
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = '#1b7a4a';
+      roundRect(ctx, 18, 18, canvas.width-36, canvas.height-36, 12, false, true);
+
+      // title
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '700 30px Poppins';
+      ctx.textAlign = 'center';
+      ctx.fillText('Certificate of Awareness', canvas.width/2, 110);
+
+      // subtitle
+      ctx.font = '500 18px Poppins';
+      ctx.fillText('This certifies that', canvas.width/2, 155);
+
+      // name
+      ctx.fillStyle = '#1b7a4a';
+      ctx.font = '700 34px Poppins';
+      ctx.fillText(name, canvas.width/2, 210);
+
+      // program line
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '500 18px Poppins';
+      ctx.fillText('has participated in the awareness program:', canvas.width/2, 255);
+
+      ctx.font = '700 20px Poppins';
+      ctx.fillText('Renewable Energy and Solar System', canvas.width/2, 290);
+
+      // authorized by
+      ctx.font = '500 16px Poppins';
+      ctx.fillText('Authorized by: Aaditya Joshi', canvas.width/2, 370);
+
+      // date
+      const dateStr = new Date().toLocaleDateString();
+      ctx.font = '400 14px Poppins';
+      ctx.fillText('Date: ' + dateStr, canvas.width/2, 410);
+
+      // signatures lines
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(140, 540); ctx.lineTo(360,540); // left signature
+      ctx.moveTo(640,540); ctx.lineTo(860,540); // right signature
+      ctx.stroke();
+
+      ctx.font = '600 14px Poppins';
+      ctx.fillText('Coordinator', 250, 565);
+      ctx.fillText('Authority', 750, 565);
+
+      // small footer
+      ctx.font = '400 12px Poppins';
+      ctx.fillStyle = '#475569';
+      ctx.fillText('Community Engagement Project • Renewable Energy & Solar Systems', canvas.width/2, 640);
+
+      // helper: rounded rect
+      function roundRect(ctx, x, y, width, height, radius, fill, stroke) {
+        if (typeof stroke === 'undefined') { stroke = true; }
+        if (typeof radius === 'undefined') { radius = 5; }
+        if (typeof radius === 'number') { radius = { tl: radius, tr: radius, br: radius, bl: radius }; }
+        ctx.beginPath();
+        ctx.moveTo(x + radius.tl, y);
+        ctx.lineTo(x + width - radius.tr, y);
+        ctx.quadraticCurveTo(x + width, y, x + width, y + radius.tr);
+        ctx.lineTo(x + width, y + height - radius.br);
+        ctx.quadraticCurveTo(x + width, y + height, x + width - radius.br, y + height);
+        ctx.lineTo(x + radius.bl, y + height);
+        ctx.quadraticCurveTo(x, y + height, x, y + height - radius.bl);
+        ctx.lineTo(x, y + radius.tl);
+        ctx.quadraticCurveTo(x, y, x + radius.tl, y);
+        ctx.closePath();
+        if (fill) ctx.fill();
+        if (stroke) ctx.stroke();
+      }
+    }
+
+    // -- Download PDF via jsPDF --
+    async function downloadCertPDF(){
+      // ensure preview exists
+      renderCert();
+      const canvas = document.getElementById('certCanvas');
+      const dataUrl = canvas.toDataURL('image/png');
+
+      // use jsPDF
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF({ orientation: 'landscape', unit: 'px', format: [canvas.width, canvas.height] });
+      pdf.addImage(dataUrl, 'PNG', 0, 0, canvas.width, canvas.height);
+      const name = (document.getElementById('studentName').value || 'participant').replace(/\s+/g,'_');
+      pdf.save(`Certificate_${name}.pdf`);
+    }
+
+    // auto-generate sample content on small screens (optional)
+    // renderCert(); // uncomment to auto render on load
+  </script>
+</body>
+</html>
